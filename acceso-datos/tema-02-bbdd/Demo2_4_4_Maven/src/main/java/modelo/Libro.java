@@ -3,12 +3,12 @@ package modelo;
 public class Libro {
     private final String isbn;
     private final String titulo;
-    private final String anio;
+    private final int anio;
 
-    public Libro(String anio, String isbn, String titulo) {
-        this.anio = anio;
+    public Libro(String isbn, String titulo, int anio) {
         this.isbn = isbn;
         this.titulo = titulo;
+        this.anio = anio;
     }
 
     public String getIsbn() {
@@ -19,7 +19,7 @@ public class Libro {
         return titulo;
     }
 
-    public String getAnio() {
+    public int getAnio() {
         return anio;
     }
 }
