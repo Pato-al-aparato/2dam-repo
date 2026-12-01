@@ -10,4 +10,16 @@ public class Libro {
         this.isbn = isbn;
         this.titulo = titulo;
     }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getAnio() {
+        return anio;
+    }
 }
