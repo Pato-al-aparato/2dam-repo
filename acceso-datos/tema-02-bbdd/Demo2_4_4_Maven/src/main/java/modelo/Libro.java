@@ -22,4 +22,13 @@ public class Libro {
     public int getAnio() {
         return anio;
     }
+
+    @Override
+    public String toString() {
+        return "Libro{" +
+                "isbn='" + isbn + '\'' +
+                ", titulo='" + titulo + '\'' +
+                ", anio=" + anio +
+                '}';
+    }
 }

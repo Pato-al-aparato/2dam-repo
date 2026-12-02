@@ -34,7 +34,7 @@ public class LibroDAOImplMySQL implements LibroDAO {
             ps.setInt(3, libro.getAnio());
             ps.executeUpdate();
         } catch (SQLIntegrityConstraintViolationException e) {
-            throw new DAOException("Ya existe un producto con la referencia:" + libro.getIsbn(), e);
+            throw new DAOException("Ya existe un libro con la referencia:" + libro.getIsbn(), e);
         } catch (SQLException e) {
             throw new DAOException("Error al insertar libro con ISBN: " + libro.getIsbn(), e);
         }
@@ -47,10 +47,11 @@ public class LibroDAOImplMySQL implements LibroDAO {
 
             ps.setString(1, libro.getTitulo());
             ps.setInt(2, libro.getAnio());
+            ps.setString(3, libro.getIsbn());
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            throw new DAOException("Error al actualizar los producto " + libro.getIsbn(), e);
+            throw new DAOException("Error al actualizar los libros " + libro.getIsbn(), e);
         }
     }
 
@@ -64,12 +65,12 @@ public class LibroDAOImplMySQL implements LibroDAO {
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            throw new DAOException("Error al borrar el producto " + isbn, e);
+            throw new DAOException("Error al borrar el libro " + isbn, e);
         }
     }
 
     @Override
-    public Libro buscarPorIsbn(String isbn) throws DAOException {
+    public Libro buscar(String isbn) throws DAOException {
         try (Connection conn = conexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(SQL_BUSCAR)) {
 

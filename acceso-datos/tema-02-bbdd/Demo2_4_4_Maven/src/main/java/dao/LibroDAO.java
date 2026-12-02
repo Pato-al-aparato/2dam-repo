@@ -9,5 +9,5 @@ public interface LibroDAO {
 
     boolean eliminar (String isbn) throws DAOException;
 
-    Libro buscarPorIsbn(String isbn) throws DAOException;
+    Libro buscar(String isbn) throws DAOException;
 }

@@ -7,7 +7,7 @@ public interface SocioDAO {
 
     boolean actualizar(Socio socio) throws DAOException;
 
-    boolean eliminar (String id) throws DAOException;
+    boolean eliminar(int id) throws DAOException;
 
-    Socio buscarPorId(String id) throws DAOException;
+    Socio buscar(int id) throws DAOException;
 }
