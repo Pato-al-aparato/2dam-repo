@@ -166,4 +166,11 @@ public class Principal {
             System.out.println("No se pudo eliminar el socio " + id + ": " + e.getMessage());
         }
     }
+
+    private static <T, ID> void probar(DAO<T, ID> dao, T entidad, ID id) throws DAOException {
+        dao.insertar(entidad);
+        System.out.println("Buscar:  " + dao.buscar(id));
+        System.out.println("Eliminar: " + dao.eliminar(id));
+        System.out.println("Buscar tras eliminar: " + dao.buscar(id));
+    }
 }
