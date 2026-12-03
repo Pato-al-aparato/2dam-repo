@@ -10,6 +10,7 @@ import modelo.Libro;
 import modelo.Socio;
 
 import java.nio.file.Path;
+import java.sql.SQLException;
 
 public class Principal {
     public static void main(String[] args) {
@@ -21,53 +22,64 @@ public class Principal {
 
             // 2. Creamos objeto implementación de Libro
             LibroDAO libroDAO = new LibroDAOImplMySQL(conexionBD);
-            SocioDAO socioDAO = new SocioDAOImplMySQL(conexionBD);
-
-            Libro libro1 = new Libro("9780134685991", "Effective Java", 2018);
-            Libro libro2 = new Libro("9780132350884", "Clean Code", 2008);
-            Libro libroTemporal = new Libro("9780201633610", "Design Patterns", 1994);
 
             // 3. Insertar 2 libros
-            insertar(libroDAO, libro1);
-            insertar(libroDAO, libro2);
+            libroDAO.insertar(new Libro("ssssss", "El Quijote", 1605));
+            libroDAO.insertar(new Libro("657867847", "El señor de los anillos", 1955));
 
-            // 4. Buscar un libro por ISBN
-            buscar(libroDAO, libro1.getIsbn());
+            // 4. Buscar un libro por isbn (que exista)
+            System.out.println("¿Existe? " + libroDAO.buscar("ssssss"));
 
-            // 5. Actualizar un libro que existe y otro que no existe
-            actualizar(libroDAO, new Libro(libro1.getIsbn(), "Effective Java - actualizado", 2018));
-            actualizar(libroDAO, new Libro("9780000000002", "Libro inexistente", 2024));
+            // 5. Actualizar un libro que exista y otro que no exista
+            System.out.println("¿Actualizado? " + libroDAO.actualizar(
+                    new Libro("ssssss", "El Quijote - actualizado", 1605)
+            ));
+
+            System.out.println("¿Actualizado? " + libroDAO.actualizar(
+                    new Libro("123456789", "Libro inexistente", 2024)
+            ));
 
             // 6. Eliminar un libro
-            eliminar(libroDAO, libro2.getIsbn());
+            System.out.println("¿Eliminado? " + libroDAO.eliminar("657867847"));
 
-            // 7. Insertar y eliminarlo otra vez
-            insertar(libroDAO, libroTemporal);
-            eliminar(libroDAO, libroTemporal.getIsbn());
+            // 7. Intentar eliminarlo otra vez
+            System.out.println("¿Eliminado? " + libroDAO.eliminar("657867847"));
 
             // 8. Buscar si existe el libro eliminado
-            buscar(libroDAO, libroTemporal.getIsbn());
+            System.out.println("¿Existe? " + libroDAO.buscar("657867847"));
 
 
-            // Prueba de la clase socio
+            // PRUEBA DE LA CLASE SOCIO
+            SocioDAO socioDAO = new SocioDAOImplMySQL(conexionBD);
+
             // 9. Insertar dos socios
-            Socio socio1 = new Socio(12, "Marcos", "marcos123@gmail.com");
-            Socio socio2 = new Socio(13, "Pepe", "pepe@gmail.com");
+            socioDAO.insertar(new Socio(12, "Marcos", "marcos@gmail.com"));
+            socioDAO.insertar(new Socio(13, "Pepe", "pepe@gmail.com"));
 
             // 10. Buscar socio por ID
-            insertarSocio(socioDAO, socio1);
-            insertarSocio(socioDAO, socio2);
-            buscarSocio(socioDAO, socio1.getId());
+            System.out.println("Encontrado: " + socioDAO.buscar(1));
 
-            // 11. Actualizar socio ID
-            actualizarSocio(socioDAO, new Socio(socio1.getId(), "Marcos actualizado", "marcos.actualizado@gmail.com"));
+            // 11. Actualizar socio id
+            System.out.println("¿Actualizado? " + socioDAO.actualizar(
+                    new Socio(1, "Juan Pérez (actualizado)",
+                            "juan.perez.actualizado@example.com")));
 
-            // 12. Eliminar socio por ID
-            eliminarSocio(socioDAO, socio2.getId());
+            // 12. Eliminar socio por id
+            System.out.println("¿Eliminado? " + socioDAO.eliminar(1));
 
 
         } catch (DAOException e) {
-            System.err.println("No se pudo iniciar la demostración: " + e.getMessage());
+            System.err.println("(Generado en Main). Error al acceder a la base de datos: " + e.getMessage());
+
+            Throwable causa = e.getCause();
+
+            if (causa instanceof SQLException) {
+                SQLException sql = (SQLException) causa;
+
+                System.err.println("  Motivo ...... " + sql.getMessage());
+                System.err.println("  SQLState .... " + sql.getSQLState());
+                System.err.println("  Código ...... " + sql.getErrorCode());
+            }
         }
     }
 

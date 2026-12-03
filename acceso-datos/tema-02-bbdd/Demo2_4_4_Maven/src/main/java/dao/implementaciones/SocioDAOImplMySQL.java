@@ -57,7 +57,7 @@ public class SocioDAOImplMySQL implements SocioDAO {
     }
 
     @Override
-    public boolean eliminar(int id) throws DAOException {
+    public boolean eliminar(Integer id) throws DAOException {
         try (Connection conn = conexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(SQL_ELIMINAR)) {
 
@@ -71,7 +71,7 @@ public class SocioDAOImplMySQL implements SocioDAO {
     }
 
     @Override
-    public Socio buscar(int id) throws DAOException {
+    public Socio buscar(Integer id) throws DAOException {
         try (Connection conn = conexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(SQL_BUSCAR)) {
 
