@@ -115,7 +115,7 @@ fun FormularioRegistro(modifier: Modifier = Modifier) {
                 .imePadding(),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Registro Dragos", style = MaterialTheme.typography.headlineLarge)
+            Text("Registro de tu nombre", style = MaterialTheme.typography.headlineLarge)
             OutlinedTextField(
                 value = nombre,
                 onValueChange = { nombre = it },
