@@ -8,22 +8,23 @@ public class Main {
     private static final Scanner scanner = new Scanner(System.in);
     private static final GestorAlumnos gestor = new GestorAlumnos();
 
-    public static void main(String[] args) {
+    private static boolean datosEjemploCargados = false;
 
-        cargarDatosEjemplo();
+    public static void main(String[] args) {
 
         try {
             int opcion;
 
             do {
                 mostrarMenu();
-                opcion = leerEntero("Selecciona una opcion: ", 0, 4);
+                opcion = leerEntero("Selecciona una opcion: ", 0, 5);
 
                 switch (opcion) {
                     case 1 -> registrarAlumno();
                     case 2 -> mostrarAlumnos();
                     case 3 -> mostrarAprobados();
                     case 4 -> mostrarClasificacion();
+                    case 5 -> cargarDatosEjemplo();
                     case 0 -> System.out.println(
                             "Programa finalizado.");
                 }
@@ -42,6 +43,7 @@ public class Main {
         System.out.println("2. Mostrar alumnos y medias");
         System.out.println("3. Mostrar alumnos aprobados");
         System.out.println("4. Clasificacion por nota media");
+        System.out.println("5. Cargar datos de ejemplo");
         System.out.println("0. Salir");
         System.out.println("====================================");
     }
@@ -96,8 +98,12 @@ public class Main {
 
         List<Alumno> aprobados = gestor.obtenerAprobados();
 
+        int totalAprobados = aprobados.size();
+
         if (aprobados.isEmpty()) {
             System.out.println("No hay alumnos aprobados.");
+            System.out.println(
+                    "Total de alumnos aprobados: " + totalAprobados);
             return;
         }
 
@@ -108,6 +114,9 @@ public class Main {
                     alumno.calcularMedia()
             );
         }
+
+        System.out.println(
+                "\nTotal de alumnos aprobados: " + totalAprobados);
     }
 
     private static void mostrarClasificacion() {
@@ -199,6 +208,13 @@ public class Main {
     }
 
     private static void cargarDatosEjemplo() {
+
+        if (datosEjemploCargados) {
+            System.out.println(
+                    "Los datos de ejemplo ya estan cargados.");
+            return;
+        }
+
         Alumno a1 = new Alumno("Lucia", "Garcia Lopez");
         a1.agregarNota(8);
         a1.agregarNota(9);
@@ -220,6 +236,10 @@ public class Main {
         a4.agregarNota(0);
         a4.agregarNota(10);
         gestor.agregarAlumno(a4);
+
+        datosEjemploCargados = true;
+
+        System.out.println(
+                "Datos de ejemplo cargados correctamente.");
     }
 }
-
