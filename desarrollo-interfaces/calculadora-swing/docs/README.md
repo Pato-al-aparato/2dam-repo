@@ -1,5 +1,6 @@
-# Documentación de la práctica
+# Documentación
 
-El proyecto está preparado para una calculadora con modo básico, conversiones entre binario, octal, decimal y hexadecimal, e historial de operaciones.
+- `memoria.md`: memoria técnica de la práctica; origen de la versión PDF.
+- `pruebas.md`: tabla de pruebas ejecutadas y protocolo para validar Windows.
 
-Las reglas de cálculo, el diseño de la interfaz, el formato de las conversiones, el comportamiento del historial y los criterios de prueba se concretarán a partir del documento de instrucciones de la práctica. Hasta entonces, la ventana es solo un punto de partida ejecutable.
+La tabla de Windows se completa después de ejecutar el JAR, el EXE y el instalador en el equipo de destino. No se consideran verificadas las acciones que aún no tienen resultado observado.

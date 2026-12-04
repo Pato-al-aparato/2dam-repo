@@ -1,25 +1,35 @@
 # Calculadora Swing
 
-Proyecto de Desarrollo de Interfaces de 2.º DAM. Usa Java 21, Java Swing y Apache Ant; se puede abrir en Apache NetBeans como proyecto Java con Ant existente.
+Práctica individual de Desarrollo de Interfaces (2.º DAM) basada en **Java 21**, **Swing** y **Ant**, lista para abrirse como proyecto Java con Ant en Apache NetBeans. Incluye modo básico, conversión de bases e historial en memoria.
 
-## Estructura
+## Organización
 
-- `src/`: punto de entrada y ventana inicial de Swing.
-- `nbproject/`: metadatos de NetBeans y configuración de Ant.
-- `test/`: raíz reservada para las pruebas.
-- `docs/`: documentación de la práctica.
+- `src/`: aplicación y lógica de cálculo.
+- `test/`: pruebas automáticas sin bibliotecas externas.
+- `nbproject/`: metadatos de NetBeans y tareas de Ant.
+- `distribution/`: configuración de Launch4j e Inno Setup.
+- `docs/`: memoria y pruebas de la práctica.
 
-## Requisitos para trabajar
+## Compilación y ejecución
 
-Se necesitan un JDK 21 y Apache Ant. Desde esta carpeta:
+Comprobar el JDK 21 y ejecutar desde esta carpeta:
 
 ```sh
-ant jar
-ant run
-ant test
-ant clean
+java -version
+javac -version
+ant clean test jar
+java -jar dist/calculadora-swing.jar
 ```
 
-En NetBeans, usar **Archivo → Abrir proyecto** y seleccionar esta carpeta. La clase principal configurada es `es.patoalaparato.calculadoraswing.app.Main`.
+En NetBeans: **Archivo → Abrir proyecto**, seleccionar esta carpeta, comprobar **Tools → Java Platforms** y las propiedades del proyecto, y usar **Clean and Build Project**. La clase principal es `es.patoalaparato.calculadoraswing.app.Main` y el JAR queda en `dist/`.
 
-La aplicación muestra actualmente una ventana provisional. Los modos básico y avanzado, las conversiones y el historial se desarrollarán cuando esté disponible el documento de instrucciones.
+El modo avanzado acepta únicamente enteros. Al elegir otra base conserva el valor y reescribe la entrada en esa base. Los campos muestran las cuatro conversiones. Los controles deshabilitan dígitos no válidos; el teclado también los rechaza. El historial conserva las últimas diez operaciones mientras la aplicación está abierta.
+
+## Distribución para Windows 10/11 de 64 bits
+
+1. Construir el JAR con NetBeans o `ant clean test jar`.
+2. Abrir `distribution/launch4j.xml` en Launch4j 3.50 o superior y generar `dist/CalculadoraSwing.exe`. El EXE y `calculadora-swing.jar` deben permanecer juntos.
+3. Abrir `distribution/installer.iss` en Inno Setup 6 y compilar. El instalador se genera en `dist/installer/`.
+4. Probar JAR, EXE, instalación, acceso directo y desinstalación en Windows con Java 21 de 64 bits. Registrar los resultados reales y las capturas indicadas en `docs/pruebas.md`.
+
+El EXE es un lanzador, no contiene Java. No se utilizan bibliotecas externas.

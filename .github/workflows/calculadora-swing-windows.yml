@@ -38,7 +38,8 @@ jobs:
         run: |
           $archive = Join-Path $env:RUNNER_TEMP 'launch4j-3.50-win32.zip'
           $url = 'https://downloads.sourceforge.net/project/launch4j/launch4j-3/3.50/launch4j-3.50-win32.zip'
-          Invoke-WebRequest -Uri $url -OutFile $archive
+          & curl.exe --fail --location --retry 3 --connect-timeout 15 --output $archive $url
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo descargar Launch4j' }
           $hash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($hash -ne '93621e5007106a01ad3cbb84871886e8e8d6a6beca7111842eaaf0cf85b57767') {
             throw "El hash de Launch4j no coincide: $hash"
