@@ -1,0 +1,83 @@
+name: Calculadora Swing en Windows
+
+on:
+  push:
+    paths:
+      - desarrollo-interfaces/calculadora-swing/**
+      - .github/workflows/calculadora-swing-windows.yml
+  workflow_dispatch:
+
+jobs:
+  distribuir:
+    runs-on: windows-2022
+    defaults:
+      run:
+        working-directory: desarrollo-interfaces/calculadora-swing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preparar Ant
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ant -ErrorAction SilentlyContinue)) {
+            choco install ant --no-progress -y
+            $env:PATH = [Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('PATH', 'User')
+          }
+          ant -version
+      - name: Compilar y probar con Java 21
+        shell: pwsh
+        run: |
+          java -version
+          javac -version
+          ant clean test jar
+      - name: Descargar Launch4j 3.50 oficial
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'launch4j-3.50-win32.zip'
+          $url = 'https://downloads.sourceforge.net/project/launch4j/launch4j-3/3.50/launch4j-3.50-win32.zip'
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $hash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne '93621e5007106a01ad3cbb84871886e8e8d6a6beca7111842eaaf0cf85b57767') {
+            throw "El hash de Launch4j no coincide: $hash"
+          }
+          Expand-Archive $archive (Join-Path $env:RUNNER_TEMP 'launch4j')
+      - name: Crear lanzador EXE
+        shell: pwsh
+        run: |
+          $launcher = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'launch4j') -Filter launch4jc.exe -Recurse | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $launcher) { throw 'No se encontró launch4jc.exe' }
+          & $launcher distribution/launch4j.xml
+          if ($LASTEXITCODE -ne 0) { throw 'Launch4j falló' }
+          if (-not (Test-Path dist/CalculadoraSwing.exe)) { throw 'No se generó el EXE' }
+      - name: Crear instalador con Inno Setup
+        shell: pwsh
+        run: |
+          $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $compiler)) { throw 'No se encontró Inno Setup 6' }
+          & $compiler distribution/installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup falló' }
+          if (-not (Test-Path dist/installer/CalculadoraSwing-Setup.exe)) { throw 'No se generó el instalador' }
+      - name: Probar instalación y desinstalación silenciosas
+        shell: pwsh
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'CalculadoraSwing-Test'
+          $setup = (Resolve-Path dist/installer/CalculadoraSwing-Setup.exe).Path
+          $installed = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$destination" -Wait -PassThru
+          if ($installed.ExitCode -ne 0) { throw "Instalación fallida: $($installed.ExitCode)" }
+          foreach ($file in @('CalculadoraSwing.exe', 'calculadora-swing.jar', 'unins000.exe')) {
+            if (-not (Test-Path (Join-Path $destination $file))) { throw "Falta $file tras instalar" }
+          }
+          $uninstaller = Join-Path $destination 'unins000.exe'
+          $removed = Start-Process $uninstaller -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          if ($removed.ExitCode -ne 0) { throw "Desinstalación fallida: $($removed.ExitCode)" }
+          if (Test-Path (Join-Path $destination 'CalculadoraSwing.exe')) { throw 'El EXE sigue instalado' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calculadora-swing-windows
+          path: |
+            desarrollo-interfaces/calculadora-swing/dist/calculadora-swing.jar
+            desarrollo-interfaces/calculadora-swing/dist/CalculadoraSwing.exe
+            desarrollo-interfaces/calculadora-swing/dist/installer/CalculadoraSwing-Setup.exe

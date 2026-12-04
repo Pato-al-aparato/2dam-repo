@@ -35,7 +35,8 @@
     </target>
 
     <target name="test" depends="compile-test">
-        <echo message="Estructura de pruebas preparada; casos pendientes del documento de instrucciones."/>
+        <java classname="${test.main.class}" fork="true" failonerror="true"
+              classpath="${run.test.classpath}"/>
     </target>
 
     <target name="clean">
