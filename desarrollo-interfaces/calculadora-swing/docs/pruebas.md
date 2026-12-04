@@ -9,6 +9,12 @@
 - JAR: `dist/calculadora-swing.jar`, abierto desde una terminal Linux con un JDK 21 completo y entorno gráfico. Se observaron la ventana, una suma por botones, una conversión hexadecimal y una suma por teclado.
 - EXE: generado con Launch4j 3.50; su ejecución en Windows queda pendiente de la prueba de destino.
 
+## Construcción y prueba automatizadas en Windows
+
+La ejecución de GitHub Actions `47365454023` (commit `506d9de`) terminó correctamente en **Windows Server 2022 de 64 bits**. Usó Temurin JDK 21.0.13.1, Ant 1.10.18, Launch4j 3.50 e Inno Setup 6.7.1. Repitió las 21 pruebas del modelo, generó JAR, EXE e instalador y realizó una instalación y desinstalación silenciosas. Tras instalar verificó la presencia de EXE, JAR y desinstalador; tras desinstalar verificó la retirada del EXE. El artefacto `calculadora-swing-windows` contiene los tres archivos de distribución.
+
+Esta automatización no muestra el asistente ni abre la interfaz gráfica en Windows 10/11. Por eso las capturas manuales del equipo de destino siguen pendientes.
+
 La prueba inicial con el Java instalado de serie en el entorno Cloud falló porque era una instalación **headless**, sin soporte gráfico. Se repitió con un JDK 21 completo y la ventana se abrió correctamente. Este incidente no se atribuye al código de la calculadora.
 
 ## Tabla de pruebas funcionales

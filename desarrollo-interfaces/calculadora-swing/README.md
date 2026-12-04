@@ -33,3 +33,7 @@ El modo avanzado acepta únicamente enteros. Al elegir otra base conserva el val
 4. Probar JAR, EXE, instalación, acceso directo y desinstalación en Windows con Java 21 de 64 bits. Registrar los resultados reales y las capturas indicadas en `docs/pruebas.md`.
 
 El EXE es un lanzador, no contiene Java. No se utilizan bibliotecas externas.
+
+## Archivo para la entrega
+
+`distribution/CalculadoraSwing-Entrega.zip` reúne el proyecto fuente, el JAR, el EXE, el instalador y `docs/memoria.pdf`. La memoria y la tabla de pruebas distinguen las comprobaciones realizadas de las capturas manuales pendientes en Windows 10/11. Antes de enviarlo al Aula Virtual, incorporar esas capturas, actualizar la tabla y regenerar el PDF y el ZIP.
