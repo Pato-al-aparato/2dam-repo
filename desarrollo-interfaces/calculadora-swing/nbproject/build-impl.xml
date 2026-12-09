@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="calculadora-swing-impl" default="default" basedir="..">
+    <property file="nbproject/project.properties"/>
+
+    <target name="default" depends="jar"/>
+
+    <target name="init">
+        <mkdir dir="${build.classes.dir}"/>
+    </target>
+
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}"
+               release="${javac.source}" encoding="${source.encoding}"
+               includeantruntime="false" classpath="${javac.classpath}"/>
+    </target>
+
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="jar">
+        <java jar="${dist.jar}" fork="true" failonerror="true"/>
+    </target>
+
+    <target name="compile-test" depends="compile">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}"
+               release="${javac.source}" encoding="${source.encoding}"
+               includeantruntime="false" classpath="${javac.test.classpath}"/>
+    </target>
+
+    <target name="test" depends="compile-test">
+        <java classname="${test.main.class}" fork="true" failonerror="true"
+              classpath="${run.test.classpath}"/>
+    </target>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
