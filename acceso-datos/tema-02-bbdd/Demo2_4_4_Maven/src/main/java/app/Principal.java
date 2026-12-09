@@ -18,55 +18,60 @@ public class Principal {
         Path ficheroPropiedades = args.length > 0 ? Path.of(args[0]) : Path.of("db.properties");
 
         try {
-            // 1. Creamos objeto conexionBD
+//            // 1. Creamos objeto conexionBD
             ConexionBD conexionBD = new ConexionBD(ficheroPropiedades);
-
-            // 2. Creamos objeto implementación de Libro
+//
+//            // 2. Creamos objeto implementación de Libro
             LibroDAO libroDAO = new LibroDAOImplMySQL(conexionBD);
-
-            // 3. Insertar 2 libros
-            libroDAO.insertar(new Libro("ssssss", "El Quijote", 1605));
-            libroDAO.insertar(new Libro("657867847", "El señor de los anillos", 1955));
-
-            // 4. Buscar un libro por isbn (que exista)
-            System.out.println("¿Existe? " + libroDAO.buscar("ssssss"));
-
-            // 5. Actualizar un libro que exista y otro que no exista
-            System.out.println("¿Actualizado? " + libroDAO.actualizar(
-                    new Libro("ssssss", "El Quijote - actualizado", 1605)
-            ));
-
-            System.out.println("¿Actualizado? " + libroDAO.actualizar(
-                    new Libro("123456789", "Libro inexistente", 2024)
-            ));
-
-            // 6. Eliminar un libro
-            System.out.println("¿Eliminado? " + libroDAO.eliminar("657867847"));
-
-            // 7. Intentar eliminarlo otra vez
-            System.out.println("¿Eliminado? " + libroDAO.eliminar("657867847"));
-
-            // 8. Buscar si existe el libro eliminado
-            System.out.println("¿Existe? " + libroDAO.buscar("657867847"));
+//
+//            // 3. Insertar 2 libros
+//            libroDAO.insertar(new Libro("657867309", "El Quijote", 1605));
+//            libroDAO.insertar(new Libro("657867847", "El señor de los anillos", 1955));
+//
+//            // 4. Buscar un libro por isbn (que exista)
+//            System.out.println("¿Existe? " + libroDAO.buscar("657867309"));
+//
+//            // 5. Actualizar un libro que exista y otro que no exista
+//            System.out.println("¿Actualizado? " + libroDAO.actualizar(
+//                    new Libro("657867309", "El Quijote - actualizado", 1605)
+//            ));
+//
+//            System.out.println("¿Actualizado? " + libroDAO.actualizar(
+//                    new Libro("123456789", "Libro inexistente", 2024)
+//            ));
+//
+//            // 6. Eliminar un libro
+//            System.out.println("¿Eliminado? " + libroDAO.eliminar("657867847"));
+//
+//            // 7. Intentar eliminarlo otra vez
+//            System.out.println("¿Eliminado? " + libroDAO.eliminar("657867847"));
+//
+//            // 8. Buscar si existe el libro eliminado
+//            System.out.println("¿Existe? " + libroDAO.buscar("657867847"));
 
 
             // PRUEBA DE LA CLASE SOCIO
             SocioDAO socioDAO = new SocioDAOImplMySQL(conexionBD);
 
             // 9. Insertar dos socios
-            socioDAO.insertar(new Socio(12, "Marcos", "marcos@gmail.com"));
-            socioDAO.insertar(new Socio(13, "Pepe", "pepe@gmail.com"));
+//            socioDAO.insertar(new Socio(12, "Marcos", "marcos@gmail.com"));
+//            socioDAO.insertar(new Socio(13, "Pepe", "pepe@gmail.com"));
+//
+//            // 10. Buscar socio por ID
+//            System.out.println("Encontrado: " + socioDAO.buscar(1));
+//
+//            // 11. Actualizar socio id
+//            System.out.println("¿Actualizado? " + socioDAO.actualizar(
+//                    new Socio(1, "Juan Pérez (actualizado)",
+//                            "juan.perez.actualizado@example.com")));
+//
+//            // 12. Eliminar socio por id
+//            System.out.println("¿Eliminado? " + socioDAO.eliminar(1));
 
-            // 10. Buscar socio por ID
-            System.out.println("Encontrado: " + socioDAO.buscar(1));
-
-            // 11. Actualizar socio id
-            System.out.println("¿Actualizado? " + socioDAO.actualizar(
-                    new Socio(1, "Juan Pérez (actualizado)",
-                            "juan.perez.actualizado@example.com")));
-
-            // 12. Eliminar socio por id
-            System.out.println("¿Eliminado? " + socioDAO.eliminar(1));
+            // Prueba genericos
+            System.out.println("Prueba genericos");
+            probar(libroDAO, new Libro("9780134685933","Los juegos del hambre", 1975),"9780134685991");
+            probar(socioDAO, new Socio(100,"Ana","ejemplo@gmail.com"),12);
 
 
         } catch (DAOException e) {
