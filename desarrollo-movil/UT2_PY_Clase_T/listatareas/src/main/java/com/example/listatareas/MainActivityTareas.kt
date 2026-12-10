@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,12 +19,16 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -33,6 +38,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,6 +48,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.listatareas.ui.theme.ProyectoClaseTTheme
+import kotlinx.coroutines.launch
 import java.nio.file.WatchEvent
 
 class MainActivityTareas : ComponentActivity() {
@@ -61,27 +68,71 @@ private fun PantallaTareas() {
     ProyectoClaseTTheme {
         val tareas = remember {
             mutableStateListOf(
-                Tarea(1, "Comprar pan"),
-                Tarea(2, "Ir al taller"),
-                Tarea(3, "Regar las plantas"),
-                Tarea(4, "Comprar pan"),
-                Tarea(5, "Ir al taller"),
-                Tarea(6, "Regar las plantas"),
-                Tarea(7, "Comprar pan"),
-                Tarea(8, "Ir al taller"),
-                Tarea(9, "Regar las plantas"),
-                Tarea(10, "Comprar pan"),
-                Tarea(11, "Ir al taller"),
-                Tarea(12, "Regar las plantas"),
+                Tarea(1, "Hacer la compra"),
+                Tarea(2, "Estudiar para el examen"),
+                Tarea(3, "Limpiar la habitación"),
+                Tarea(4, "Sacar la basura"),
+                Tarea(5, "Pasear al perro"),
+                Tarea(6, "Preparar la comida"),
+                Tarea(7, "Hacer ejercicio"),
+                Tarea(8, "Lavar el coche"),
+                Tarea(9, "Organizar el escritorio"),
+                Tarea(10, "Enviar un correo"),
+                Tarea(11, "Leer un libro"),
+                Tarea(12, "Poner la lavadora"),
             )
         }
 
         var mostrarAnadir by remember { mutableStateOf(false) }
         var tareaABorrar by remember { mutableStateOf<Tarea?>(null) }
 
+        // variable para el menu
+        var menuAbierto by remember { mutableStateOf(false) }
+
+        // variables para el snackbar
+        var snackbarHostState = remember { SnackbarHostState() }
+        val scope = rememberCoroutineScope ()
+
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            topBar = { TopAppBar(title = { Text("Lista de tareas") }) },
+            topBar = {
+                TopAppBar(
+                    title = { Text("Lista de tareas: Dragos") },
+                    actions = {
+                        Box {
+                            IconButton(onClick = {menuAbierto = true}) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_more_vert),
+                                    contentDescription = "Más opciones"
+                                )
+                            }
+
+                            DropdownMenu(
+                                expanded = menuAbierto,
+                                onDismissRequest = { menuAbierto = false}
+                            ) {
+                                DropdownMenuItem(
+                                    text = {Text("Borrar tareas completadas")},
+                                    onClick = {
+                                        tareas.removeAll{it.hecha}
+                                        menuAbierto = false
+                                    }
+                                )
+
+                                DropdownMenuItem(
+                                    text = {Text("Borrar todas las tareas")},
+                                    onClick = {
+                                        tareas.clear()
+                                        menuAbierto = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                )
+
+            },
             floatingActionButton = {
                 FloatingActionButton(onClick = { mostrarAnadir = true }) {
                     Icon(
@@ -89,7 +140,10 @@ private fun PantallaTareas() {
                         contentDescription = "Añadir tarea"
                     )
                 }
-            }
+            },
+
+            snackbarHost = { SnackbarHost(snackbarHostState)}
+
         ) { innerPadding ->
             LazyColumn(
                 modifier = Modifier.padding(innerPadding),
@@ -129,6 +183,9 @@ private fun PantallaTareas() {
                         onClick = {
                             tareas.remove(aBorrar)
                             tareaABorrar = null
+                            scope.launch {
+                                snackbarHostState.showSnackbar("Tarea borrada")
+                            }
 
                         }
                     ) {
@@ -206,7 +263,7 @@ fun FilaTarea(
                 textDecoration = if (tarea.hecha) TextDecoration.LineThrough else null
             )
 
-            IconButton(onClick = onBorrar ) {
+            IconButton(onClick = onBorrar) {
                 Icon(
                     painter = painterResource(R.drawable.ic_delete),
                     contentDescription = "Borrar tarea"
